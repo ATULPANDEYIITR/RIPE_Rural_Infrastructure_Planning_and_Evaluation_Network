@@ -2,24 +2,55 @@
 
 ## Session: 2026-12-24
 
-### Completed
-- Verified repository access and confirmed authenticated push/admin permission.
-- Confirmed default branch `main`, currently unprotected.
-- Created `backup-before-agent` from the exact starting commit `f49264e485f27382916211def10e25309511ace4`.
-- Inspected all five tracked starter files, the two-commit history, issues, pull requests, and tag list.
-- Recorded baseline behavior: Python and C++ only print initialization text; no automated tests, CI, dependencies, API, UI, or deployment setup exist.
-- Added the delivery plan and progress record.
+### Repository access and baseline
+- Confirmed the connected GitHub account has admin, maintain, pull, and push permissions.
+- Confirmed default branch `main` is unprotected and the repository remains public.
+- Preserved the original starting commit `f49264e485f27382916211def10e25309511ace4` on branch `backup-before-agent`.
+- Inspected the original five tracked files, two-commit history, and repository issues, pull requests, and tags. There were no issues, pull requests, or tags. The Python and C++ programs were print-only placeholders.
+- No visibility or license changes were made.
 
-### Constraints discovered
-- GitHub connector confirms `push: true`, but does not expose a tag-creation operation. The backup branch is a safety copy, not a tag.
-- Local clone attempt failed because the execution environment cannot resolve `github.com`. Repository reads and writes will use the authenticated GitHub API; local verification will use a reconstructed worktree.
-- The repository has no deployment target or credentials. Container configuration can be prepared, but no live service can be truthfully claimed.
+### Completed implementation
+- Built a local-first Python application using only the standard library.
+- Added project validation and create/read/update/delete API operations.
+- Added the weighted, explainable 0–100 prioritisation model and criterion breakdown.
+- Added portfolio metrics, sector and status views, beneficiary and cost summaries, and CSV export.
+- Added a deterministic budget-fit scenario using a clearly labelled greedy score-per-cost heuristic.
+- Added JSON persistence with atomic replacement, an in-process lock, and explicit handling of corrupt or unsupported data.
+- Added same-origin browser routes, request-body size limits, structured API errors, and browser security headers.
+- Added a responsive browser dashboard, project editor, filters/search, methodology view, accessible labels and focus states, and reduced-motion support.
+- Retained the C++17 CLI and aligned its scoring weights with the Python model.
+- Added Python unit and HTTP integration coverage, C++ CTest coverage, GitHub Actions CI, Dockerfile, Compose setup, and operational documentation.
+- Updated README, CHANGELOG, SECURITY, `.env.example`, `.gitignore`, `.dockerignore`, API/architecture/deployment guides, PLAN, and this progress record.
 
-### In progress
-- Implementing the local-first Python application, browser dashboard, native C++ scoring utility, tests, CI, container files, and operational documentation.
+### Commits pushed to main
+- `ac52a1e2de818044fdb907b1ba3c60164ea36900` — `docs: add delivery plan and progress tracking`
+- `73aea0c1929f909b8dbe0ee5ead6a46bca09e1f4` — `feat: build rural infrastructure planning workspace`
+- `b224c22c64c3d3f5d2294b7b0afbe1c53c3642e1` — `fix: allow dashboard progress and chart style attributes`
+- `4b613f18bea83b633b09c85092269e459ea300f7` — `test: add Python integration and C++ CI checks`
+- `783294146b27fe1d0e762dbb34325da04666e79e` — `docs: publish setup security and operations guides`
+- `ef756139a3330a22f35d2225c037728730348cb6` — `test: verify native priority scoring total`
+- `42fb9f06ed1176acb4f885a1ff44ff8bed435bf3` — `docs: finalize delivery checklist and release constraints`
 
-### Pending
-- Commit each stable work unit to `main` with Conventional Commit messages and verify updated branch heads.
-- Run unit, HTTP integration, Python compile, CMake build, and CTest checks locally.
-- Verify README-driven startup from a fresh local copy; run a real remote GitHub Actions check if supported by the connector after push.
-- Confirm final branch state and record any unfinished Definition of Done items.
+### Local verification
+- Python bytecode compilation passed.
+- Python unittest suite passed: 27 tests.
+- CMake Release configure and C++17 build passed.
+- CTest passed: 4/4 checks, including the expected 88.0/100 score and invalid-input rejection.
+- Local HTTP smoke test passed: server started from the documented entry point and `GET /api/health` returned `status=ok`.
+- Static HTML and YAML parsing checks passed. Browser JavaScript syntax check passed on the reconstructed local worktree; the GitHub Actions run is the check against the exact pushed branch asset.
+- Secret-pattern scan found no credential or private-key patterns in the inspected worktree.
+- Local git whitespace/diff check passed.
+
+### Constraints and pending verification
+- The execution environment cannot resolve `github.com`; a true fresh `git clone` was not possible. A reconstructed local worktree was used for the checks above, so it is not described as a fresh clone.
+- The execution environment has no Docker executable. Compose configuration was parsed, but an image build/container runtime test was not possible.
+- GitHub Actions is configured but the latest observed workflow run was pending/queued. Do not treat the run as green until GitHub reports a completed successful conclusion. Latest known run for the CMake scoring test commit: [run 3](https://github.com/ATULPANDEYIITR/RIPE_Rural_Infrastructure_Planning_and_Evaluation_Network/actions/runs/51501634203).
+- The connected GitHub tool set does not expose tag creation. `backup-before-agent` is a backup branch, not a tag; no release tag is claimed.
+- No live deployment host, deployment credentials, or existing hosting configuration were available. Docker deployment configuration is prepared, but no live URL exists.
+- RIPE 1.0 is a single-user local application without authentication or role controls. Do not expose it to public or shared networks without an authenticated gateway, TLS, and a separate security review.
+
+### Next steps outside the available execution capabilities
+1. Confirm the final GitHub Actions run completes successfully.
+2. Run a fresh clone and Docker image build in an environment with GitHub network access and Docker installed.
+3. Create backup and release tags when tag creation is available.
+4. Deploy only after selecting an authorised host and adding the required authentication and network controls.
