@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Python, frontend, and C++ verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "false"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compile Python sources
+        run: python -m compileall -q ripe server.py main.py tests
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+      - name: Check browser JavaScript syntax
+        run: node --check web/assets/app.js
+      - name: Check documented CLI entry point
+        run: python server.py --help
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build C++17 utility
+        run: cmake --build build --parallel 2
+      - name: Run native tests
+        run: ctest --test-dir build --output-on-failure

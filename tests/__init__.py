@@ -1,0 +1,1 @@
+"""Automated RIPE test suite."""
