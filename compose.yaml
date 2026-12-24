@@ -1,0 +1,23 @@
+services:
+  ripe:
+    build: .
+    image: ripe-rural-infrastructure:1.0.0
+    container_name: ripe-local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      RIPE_HOST: "0.0.0.0"
+      RIPE_PORT: "8000"
+      RIPE_DATA_FILE: "/app/data/projects.json"
+      RIPE_ALLOW_REMOTE: "1"
+    volumes:
+      - ripe-data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+
+volumes:
+  ripe-data:

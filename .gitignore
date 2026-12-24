@@ -9,9 +9,23 @@ Thumbs.db
 # Logs
 *.log
 
-# Environment files
+# Environment files and secrets
 .env
 .env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local application data
+/data/*.json
+/data/*.tmp
 
 # C/C++
 build/
@@ -29,3 +43,6 @@ CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
 Makefile
+
+# Docker
+*.tar
