@@ -6,21 +6,21 @@ RIPE (Rural Infrastructure Planning and Evaluation Network) is a local-first pla
 
 ## Definition of done
 
-- [x] Preserve the original files and starting commit on the `backup-before-agent` branch. The original starting SHA is `f49264e485f27382916211def10e25309511ace4`.
+- [x] Preserve the original files and starting commit on the `backup-before-agent` branch. Original starting SHA: `f49264e485f27382916211def10e25309511ace4`.
 - [x] Provide validated project create, read, update, and delete operations.
 - [x] Provide an explainable 0–100 priority score with published criteria and weights.
-- [x] Provide a deterministic budget-fit scenario that is explicitly labelled as a greedy heuristic, not an optimum.
+- [x] Provide a deterministic budget-fit scenario explicitly labelled as a greedy heuristic, not an optimum.
 - [x] Provide portfolio summary metrics, sector coverage, status pipeline, and beneficiary/cost views.
-- [x] Persist data using atomic writes and report missing/corrupt/unsupported data explicitly.
+- [x] Persist data with atomic writes and explicitly report missing, corrupt, or unsupported data.
 - [x] Expose documented HTTP API routes with request limits, allowlisted static routing, and browser security headers.
 - [x] Deliver a responsive dashboard with semantic controls, labels, keyboard focus, empty/error feedback, and reduced-motion support.
 - [x] Include unit and HTTP integration tests plus C++17 build and native CLI tests.
 - [x] Add GitHub Actions CI and local container configuration without runtime package dependencies or paid services.
 - [x] Update README, CHANGELOG, `.env.example`, `.gitignore`, and operational documentation.
 - [x] Record deployment and access limitations honestly; keep the default application loopback-only and do not expose an unauthenticated public service.
-- [ ] Verify the GitHub Actions workflow reaches a successful conclusion. Latest run is pending: [workflow run 3](https://github.com/ATULPANDEYIITR/RIPE_Rural_Infrastructure_Planning_and_Evaluation_Network/actions/runs/51501634203).
-- [ ] Perform a true fresh GitHub clone and container image build. The execution environment cannot resolve `github.com` and has no Docker executable; reconstructed-worktree tests and configuration parsing were completed instead.
-- [ ] Create a backup tag and release tag if/when a tag-creation operation is available. The connected GitHub tool set did not expose tag creation; the original commit is preserved on the backup branch.
+- [ ] Confirm a successful GitHub Actions run. Current source-under-test commit: `fe46729e1a501b889800cf9436543f4de7862a23`; latest run is queued: [CI run 8](https://github.com/ATULPANDEYIITR/RIPE_Rural_Infrastructure_Planning_and_Evaluation_Network/actions/runs/51501887315).
+- [ ] Perform a true fresh Git clone and Docker image build locally. This environment cannot resolve `github.com` and has no Docker executable. A GitHub Actions checkout was performed on an earlier revision; current source validation remains pending with run 8.
+- [ ] Create backup and release tags when a tag-creation operation is available. The original commit is preserved on a backup branch; no tag is claimed.
 
 ## Delivered milestones
 
@@ -36,5 +36,5 @@ RIPE (Rural Infrastructure Planning and Evaluation Network) is a local-first pla
 - Scores are decision-support indicators. They do not replace field verification, statutory approvals, engineering surveys, procurement rules, environmental review, or community consultation.
 - Summed beneficiary counts can double-count people when project catchments overlap.
 - The initial release does not include accounts, roles, multi-tenant access, map tiles, external geocoding, cloud storage, or paid integrations.
-- The GitHub connection allows branch/file/commit/ref writes but does not expose tag creation.
-- The local container engine is not installed in the execution environment; Compose and CI configuration files were parsed, but a Docker image was not built.
+- The GitHub connection supports branch/file/commit/ref writes but does not expose tag creation.
+- The local container engine is not installed in the execution environment; Compose configuration was parsed, but an image was not built.
