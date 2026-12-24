@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b25">
+  <meta name="description" content="A practical workspace for rural infrastructure planning, priority assessment, budget scenarios, and project evaluation.">
+  <title>RIPE | Rural Infrastructure Planning</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="RIPE home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>RIPE</strong><small>Rural infrastructure intelligence</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item is-active" type="button" data-section="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">◫</span>Overview</button>
+        <button class="nav-item" type="button" data-section="portfolio"><span class="nav-icon" aria-hidden="true">▤</span>Project portfolio</button>
+        <button class="nav-item" type="button" data-section="budget"><span class="nav-icon" aria-hidden="true">◷</span>Budget simulator</button>
+        <button class="nav-item" type="button" data-section="methodology"><span class="nav-icon" aria-hidden="true">⌘</span>Methodology</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-dot"></span>
+          <div><strong>Local workspace</strong><small>Your records stay in the configured data file.</small></div>
+        </div>
+        <div class="sidebar-footer"><span>RIPE</span><span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Planning workspace</span><span class="crumb-slash">/</span><strong id="page-context">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="system-status"><span class="status-pulse"></span>All systems operational</span>
+          <button class="button button-primary button-small" type="button" id="header-add-project"><span aria-hidden="true">＋</span> New project</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <section class="page-section" id="section-overview" aria-labelledby="overview-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">RURAL INFRASTRUCTURE / COMMAND VIEW</p><h1 id="overview-title">Plan with evidence.<br><em>Prioritise with purpose.</em></h1><p class="heading-copy">A clear view of infrastructure needs, investment priorities, and delivery progress across your rural portfolio.</p></div>
+            <div class="heading-meta"><span class="meta-label">PORTFOLIO SNAPSHOT</span><strong id="snapshot-date">—</strong><span class="meta-sub">Live from your local records</span></div>
+          </div>
+
+          <div class="metric-grid" aria-label="Portfolio summary">
+            <article class="metric-card metric-primary"><div class="metric-top"><span class="metric-label">Projects tracked</span><span class="metric-symbol">↗</span></div><strong class="metric-value" id="metric-projects">—</strong><div class="metric-foot"><span id="metric-active">— active</span><span class="metric-caption">Across all sectors</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">Estimated investment</span><span class="metric-symbol">₹</span></div><strong class="metric-value" id="metric-investment">—</strong><div class="metric-foot"><span class="metric-caption">Capital cost estimate</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">People to benefit</span><span class="metric-symbol">◎</span></div><strong class="metric-value" id="metric-beneficiaries">—</strong><div class="metric-foot"><span class="metric-caption">Recorded beneficiaries</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">Average priority</span><span class="metric-symbol">✳</span></div><strong class="metric-value" id="metric-priority">—</strong><div class="metric-foot"><span class="metric-caption">Weighted score out of 100</span></div></article>
+          </div>
+
+          <div class="section-grid overview-grid">
+            <article class="panel priority-panel">
+              <div class="panel-heading"><div><p class="eyebrow">DECISION SUPPORT</p><h2>Priority watchlist</h2><p>Highest-scoring proposals based on the published RIPE criteria.</p></div><button class="text-link" type="button" data-go="portfolio">View portfolio <span aria-hidden="true">→</span></button></div>
+              <div id="priority-list" class="priority-list"><div class="loading-row">Loading portfolio…</div></div>
+            </article>
+            <article class="panel coverage-panel">
+              <div class="panel-heading"><div><p class="eyebrow">SERVICE LANDSCAPE</p><h2>Sector coverage</h2><p>Where proposed and active investment is focused.</p></div></div>
+              <div id="sector-chart" class="sector-chart"><div class="empty-inline">Sector data will appear here.</div></div>
+              <div class="chart-foot"><span class="legend-dot legend-green"></span><span>Projects recorded by category</span></div>
+            </article>
+          </div>
+
+          <article class="panel delivery-panel">
+            <div class="panel-heading"><div><p class="eyebrow">DELIVERY PIPELINE</p><h2>Portfolio status</h2><p>A quick view of proposals from planning through completion.</p></div><button class="text-link" type="button" data-go="portfolio">Explore projects <span aria-hidden="true">→</span></button></div>
+            <div id="status-strip" class="status-strip"><div class="empty-inline">No project status data yet.</div></div>
+          </article>
+          <div class="disclaimer-line"><span class="info-mark">i</span><span>RIPE scores are decision-support indicators. Validate field conditions, engineering feasibility, community priorities, and statutory requirements before committing funds.</span></div>
+        </section>
+
+        <section class="page-section" id="section-portfolio" aria-labelledby="portfolio-title" hidden>
+          <div class="section-title-row"><div><p class="eyebrow">PROJECT REGISTER</p><h1 id="portfolio-title">Project portfolio</h1><p class="heading-copy">Record needs, compare proposals, and keep implementation information in one place.</p></div><button class="button button-primary" id="portfolio-add-project" type="button">＋ Add a project</button></div>
+          <div class="toolbar panel"><label class="search-field"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search project, village, district…" autocomplete="off" aria-label="Search projects"></label><label class="filter-select"><span class="sr-only">Filter by category</span><select id="category-filter"><option value="">All sectors</option></select></label><label class="filter-select"><span class="sr-only">Filter by status</span><select id="status-filter"><option value="">All statuses</option></select></label><button class="button button-secondary" id="export-csv" type="button">↓ Export CSV</button></div>
+          <div class="panel table-panel"><div class="table-heading"><div><strong id="portfolio-count">0 projects</strong><span>Priority-ranked register</span></div><span class="table-key"><span class="score-dot"></span>Priority score</span></div><div class="table-wrap"><table><thead><tr><th scope="col">Project / location</th><th scope="col">Sector</th><th scope="col">Beneficiaries</th><th scope="col">Estimated cost</th><th scope="col">Status</th><th scope="col">Priority</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="project-table-body"><tr><td colspan="7" class="table-empty">Loading projects…</td></tr></tbody></table></div><div id="portfolio-empty" class="empty-state" hidden><div class="empty-illustration" aria-hidden="true">＋</div><h3>Your portfolio starts here</h3><p>Add the first infrastructure proposal to build a clear, comparable view of local needs.</p><button class="button button-primary" type="button" id="empty-add-project">Add first project</button></div></div>
+          <div class="table-note"><span>Showing all matching records.</span><span>Scores use the same published weights across projects.</span></div>
+        </section>
+
+        <section class="page-section" id="section-budget" aria-labelledby="budget-title" hidden>
+          <div class="section-title-row"><div><p class="eyebrow">SCENARIO PLANNING</p><h1 id="budget-title">Budget simulator</h1><p class="heading-copy">Explore how a budget ceiling could be distributed across eligible proposals.</p></div><span class="scenario-chip"><span class="scenario-chip-dot"></span>Illustrative planning tool</span></div>
+          <div class="budget-layout">
+            <article class="panel budget-input-panel"><p class="eyebrow">SCENARIO PARAMETERS</p><h2>Set an investment envelope</h2><p class="panel-copy">Enter the amount available for this planning exercise. Completed, on-hold, and in-progress projects are excluded.</p><form id="budget-form"><label class="field-label" for="budget-amount">Available budget <span>INR</span></label><div class="money-input"><span>₹</span><input id="budget-amount" type="number" min="0" max="1000000000000000" step="100000" value="10000000" required></div><div class="preset-row"><button type="button" class="preset-button" data-budget="5000000">₹50 lakh</button><button type="button" class="preset-button" data-budget="10000000">₹1 crore</button><button type="button" class="preset-button" data-budget="25000000">₹2.5 crore</button></div><button type="submit" class="button button-primary button-wide">Build scenario <span aria-hidden="true">→</span></button></form><div class="method-note"><span class="info-mark">i</span><p>Uses a deterministic greedy ranking by priority score per rupee. It is not a globally optimal allocation and does not replace public budgeting or approval processes.</p></div></article>
+            <div class="scenario-results"><div class="panel scenario-summary" id="scenario-summary"><div class="scenario-placeholder"><span class="placeholder-icon">◷</span><h2>Your scenario will appear here</h2><p>Choose an investment envelope and build a scenario to see the selected portfolio, estimated coverage, and unallocated balance.</p></div></div><div class="panel scenario-projects" id="scenario-projects"><div class="panel-heading"><div><p class="eyebrow">PROPOSED PORTFOLIO</p><h2>Selected projects</h2><p>Projects that fit within the scenario envelope.</p></div></div><div class="empty-inline">Run a scenario to populate this list.</div></div></div>
+          </div>
+        </section>
+
+        <section class="page-section" id="section-methodology" aria-labelledby="methodology-title" hidden>
+          <div class="section-title-row"><div><p class="eyebrow">TRANSPARENT BY DESIGN</p><h1 id="methodology-title">Scoring methodology</h1><p class="heading-copy">A consistent framework to structure discussion about need, inclusion, feasibility, and resilience.</p></div><span class="method-version">MODEL / 1.0</span></div>
+          <div class="methodology-layout"><article class="panel methodology-main"><div class="methodology-intro"><span class="method-big-number">0–100</span><div><h2>Weighted priority score</h2><p>Each criterion is rated from 1 (low) to 5 (high). Ratings are converted to a 0–100 scale and combined using the weights below.</p></div></div><div id="weight-list" class="weight-list"><div class="loading-row">Loading scoring criteria…</div></div><div class="formula-box"><span class="formula-label">SCORING FORMULA</span><p>Priority = Σ (criterion rating ÷ 5 × criterion weight × 100)</p><small>All criteria are equally rated on the same 1–5 scale. Weights sum to 100%.</small></div></article><aside class="panel methodology-aside"><p class="eyebrow">HOW TO USE THE SCORE</p><h2>Structure the conversation, not the decision.</h2><div class="guidance-list"><div><span>01</span><p><strong>Use evidence</strong>Base each rating on field visits, service records, and community input.</p></div><div><span>02</span><p><strong>Record assumptions</strong>Explain missing data and uncertainty before comparing proposals.</p></div><div><span>03</span><p><strong>Review trade-offs</strong>Consider lifecycle costs, environmental effects, and distributional impacts.</p></div><div><span>04</span><p><strong>Apply safeguards</strong>Complete technical, legal, financial, and community approvals separately.</p></div></div></aside></div>
+          <div class="disclaimer-card"><span class="info-mark">i</span><div><strong>Important limitation</strong><p>The model is a transparent prioritisation aid, not a validated impact evaluation, engineering assessment, financial appraisal, or substitute for the applicable government scheme guidelines. Recalibrate weights only through a documented, inclusive governance process.</p></div></div>
+        </section>
+      </main>
+      <footer class="app-footer"><span>RIPE · Rural Infrastructure Planning and Evaluation Network</span><span>Built for evidence-led local planning</span></footer>
+    </div>
+  </div>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <form id="project-form" method="dialog" novalidate>
+      <div class="dialog-header"><div><p class="eyebrow">PROJECT REGISTER</p><h2 id="dialog-title">Add an infrastructure project</h2><p>Capture the proposal details and the evidence behind its priority ratings.</p></div><button class="icon-button" type="button" id="dialog-close" aria-label="Close project form">×</button></div>
+      <div class="dialog-body">
+        <input type="hidden" id="project-id">
+        <div class="form-section"><div class="form-section-heading"><span>01</span><div><strong>Project information</strong><small>What is being planned and where?</small></div></div>
+          <div class="form-grid"><label class="form-field field-span-2">Project name <span class="required-mark">*</span><input id="field-name" name="name" maxlength="120" required placeholder="e.g. Drinking water pipeline extension"></label><label class="form-field">Infrastructure sector <span class="required-mark">*</span><select id="field-category" name="category" required></select></label><label class="form-field">Current status<select id="field-status" name="status"></select></label><label class="form-field">State / UT<input id="field-state" name="state" maxlength="80" required placeholder="State"></label><label class="form-field">District<input id="field-district" name="district" maxlength="80" required placeholder="District"></label><label class="form-field">Block / mandal<input id="field-block" name="block" maxlength="80" required placeholder="Block"></label><label class="form-field">Village / habitation<input id="field-village" name="village" maxlength="100" required placeholder="Village"></label><label class="form-field">Expected beneficiaries<input id="field-beneficiaries" name="beneficiaries" type="number" min="0" max="1000000000" step="1" value="0" required></label><label class="form-field">Capital cost estimate (₹)<input id="field-cost" name="estimated_cost" type="number" min="0.01" max="1000000000000000" step="0.01" required placeholder="0.00"></label><label class="form-field">Annual operating cost (₹)<input id="field-opex" name="annual_operating_cost" type="number" min="0" max="1000000000000000" step="0.01" value="0"></label><label class="form-field">Start year<input id="field-start-year" name="start_year" type="number" min="2000" max="2100" required></label><label class="form-field">Target year<input id="field-target-year" name="target_year" type="number" min="2000" max="2100" required></label><label class="form-field field-span-2">Project description / evidence note<textarea id="field-description" name="description" maxlength="1000" rows="3" placeholder="Summarise the service gap, evidence source, assumptions, or consultation context."></textarea></label></div>
+        </div>
+        <div class="form-section score-form-section"><div class="form-section-heading"><span>02</span><div><strong>Priority assessment</strong><small>Rate each factor from 1 (low) to 5 (high), using recorded evidence.</small></div></div><div id="score-fields" class="score-fields"></div><p class="score-helper">The score is calculated consistently using the published weights. Avoid assigning a high rating when evidence is missing.</p></div>
+      </div>
+      <div class="dialog-footer"><span id="form-feedback" role="status" aria-live="polite"></span><button type="button" class="button button-secondary" id="dialog-cancel">Cancel</button><button type="submit" class="button button-primary" id="save-project">Save project</button></div>
+    </form>
+  </dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

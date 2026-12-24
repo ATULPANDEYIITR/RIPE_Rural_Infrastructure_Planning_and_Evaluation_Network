@@ -1,10 +1,7 @@
-"""
-RIPE_Rural_Infrastructure_Planning_and_Evaluation_Network
-"""
+"""Compatibility entry point for the RIPE web application."""
 
-def main():
-    print("Project initialized successfully.")
+from server import main
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
