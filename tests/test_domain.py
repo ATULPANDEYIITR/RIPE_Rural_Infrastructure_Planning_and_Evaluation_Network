@@ -94,5 +94,17 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual(populated["category_counts"]["water"], 1)
 
 
+    def test_breakdown_contributions_sum_to_displayed_score(self) -> None:
+        project = validate_project(PROJECT)
+        result = score_project(project)
+        self.assertAlmostEqual(round(sum(item["points"] for item in result["breakdown"]), 1), result["score"])
+
+    def test_project_larger_than_budget_is_deferred(self) -> None:
+        project = validate_project({**PROJECT, "estimated_cost": 1000})
+        scenario = build_budget_scenario([project], 999)
+        self.assertEqual(scenario["selected_count"], 0)
+        self.assertEqual([item["id"] for item in scenario["deferred"]], [project["id"]])
+
+
 if __name__ == "__main__":
     unittest.main()
