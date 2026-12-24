@@ -2,35 +2,39 @@
 
 ## Product direction
 
-RIPE (Rural Infrastructure Planning and Evaluation Network) is a local-first planning workspace for recording rural infrastructure proposals, comparing them with a transparent multi-criteria priority model, and testing budget-constrained portfolios. It also provides a lightweight evaluation view for project status, beneficiaries, costs, and sector coverage. The initial release is deliberately self-contained and uses Python's standard library plus browser-native HTML, CSS, and JavaScript.
+RIPE (Rural Infrastructure Planning and Evaluation Network) is a local-first planning workspace for recording rural infrastructure proposals, comparing them with a transparent multi-criteria priority model, and testing budget-constrained portfolios. It includes a portfolio overview for status, beneficiaries, estimated investment, and sector coverage. The release uses Python's standard library plus browser-native HTML, CSS, and JavaScript.
 
 ## Definition of done
 
-- [ ] Preserve the original project files and the starting commit.
-- [ ] Provide validated project create, read, update, and delete operations.
-- [ ] Provide an explainable 0–100 priority score with published criteria and weights.
-- [ ] Provide a deterministic budget-fit scenario that does not claim to be a mathematical optimum.
-- [ ] Provide summary metrics and evaluation views for the project portfolio.
-- [ ] Persist data safely with atomic writes and handle missing/corrupt data predictably.
-- [ ] Expose a documented HTTP API with request limits, safe static routing, and security headers.
-- [ ] Deliver a responsive, keyboard-accessible dashboard with clear empty, loading, success, and error states.
-- [ ] Include automated unit and HTTP integration tests, plus C++17 build verification for the retained native scoring utility.
-- [ ] Add repeatable CI and container deployment files without adding paid services or runtime dependencies.
-- [ ] Update README, CHANGELOG, `.env.example`, `.gitignore`, and progress documentation.
-- [ ] Validate a fresh checkout workflow to the extent the execution environment allows.
-- [ ] Record deployment and access limitations honestly; do not expose an unauthenticated service publicly.
+- [x] Preserve the original files and starting commit on the `backup-before-agent` branch. The original starting SHA is `f49264e485f27382916211def10e25309511ace4`.
+- [x] Provide validated project create, read, update, and delete operations.
+- [x] Provide an explainable 0–100 priority score with published criteria and weights.
+- [x] Provide a deterministic budget-fit scenario that is explicitly labelled as a greedy heuristic, not an optimum.
+- [x] Provide portfolio summary metrics, sector coverage, status pipeline, and beneficiary/cost views.
+- [x] Persist data using atomic writes and report missing/corrupt/unsupported data explicitly.
+- [x] Expose documented HTTP API routes with request limits, allowlisted static routing, and browser security headers.
+- [x] Deliver a responsive dashboard with semantic controls, labels, keyboard focus, empty/error feedback, and reduced-motion support.
+- [x] Include unit and HTTP integration tests plus C++17 build and native CLI tests.
+- [x] Add GitHub Actions CI and local container configuration without runtime package dependencies or paid services.
+- [x] Update README, CHANGELOG, `.env.example`, `.gitignore`, and operational documentation.
+- [x] Record deployment and access limitations honestly; keep the default application loopback-only and do not expose an unauthenticated public service.
+- [ ] Verify the GitHub Actions workflow reaches a successful conclusion. Latest run is pending: [workflow run 3](https://github.com/ATULPANDEYIITR/RIPE_Rural_Infrastructure_Planning_and_Evaluation_Network/actions/runs/51501634203).
+- [ ] Perform a true fresh GitHub clone and container image build. The execution environment cannot resolve `github.com` and has no Docker executable; reconstructed-worktree tests and configuration parsing were completed instead.
+- [ ] Create a backup tag and release tag if/when a tag-creation operation is available. The connected GitHub tool set did not expose tag creation; the original commit is preserved on the backup branch.
 
-## Prioritized milestones
+## Delivered milestones
 
-1. **Foundation and data model** — settings, project validation, scoring, persistence, and the HTTP API.
-2. **Product interface** — dashboard, portfolio management, methodology explanation, and budget simulator.
-3. **Quality and operations** — automated tests, C++ CLI parity, CI, Docker configuration, and security defaults.
-4. **Documentation and release readiness** — setup, API, architecture, operations, troubleshooting, changelog, and final verification.
+1. **Foundation and data model** — validated project schema, scoring, portfolio metrics, JSON persistence, environment settings, and HTTP API.
+2. **Product interface** — overview dashboard, project register, search/filter/export, methodology view, and budget simulator.
+3. **Quality and operations** — automated tests, matching C++17 scoring CLI, GitHub Actions workflow, Dockerfile, Compose configuration, and local-first security defaults.
+4. **Documentation and release readiness** — setup instructions, API, architecture, deployment, security, changelog, plan, and progress records.
 
 ## Decisions and constraints
 
 - The app binds to `127.0.0.1` by default. Non-loopback binding requires an explicit environment override and should be used only behind an authenticated trusted gateway.
 - The budget simulator uses a deterministic score-per-cost greedy heuristic. It is a planning aid, not an optimal knapsack solver or an approval recommendation.
 - Scores are decision-support indicators. They do not replace field verification, statutory approvals, engineering surveys, procurement rules, environmental review, or community consultation.
+- Summed beneficiary counts can double-count people when project catchments overlap.
 - The initial release does not include accounts, roles, multi-tenant access, map tiles, external geocoding, cloud storage, or paid integrations.
-- The GitHub connection supports branch creation and commit/ref updates but does not expose tag creation. A backup branch will preserve the exact starting commit; no tag will be claimed unless it can be created and verified.
+- The GitHub connection allows branch/file/commit/ref writes but does not expose tag creation.
+- The local container engine is not installed in the execution environment; Compose and CI configuration files were parsed, but a Docker image was not built.
