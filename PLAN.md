@@ -17,16 +17,18 @@ RIPE (Rural Infrastructure Planning and Evaluation Network) is a local-first pla
 - [x] Include unit and HTTP integration tests plus C++17 build and native CLI tests.
 - [x] Add GitHub Actions CI and local container configuration without runtime package dependencies or paid services.
 - [x] Update README, CHANGELOG, `.env.example`, `.gitignore`, and operational documentation.
-- [x] Record deployment and access limitations honestly; keep the default application loopback-only and do not expose an unauthenticated public service.
-- [ ] Confirm a successful GitHub Actions run. Current source-under-test commit: `fe46729e1a501b889800cf9436543f4de7862a23`; latest run is queued: [CI run 8](https://github.com/ATULPANDEYIITR/RIPE_Rural_Infrastructure_Planning_and_Evaluation_Network/actions/runs/51501887315).
-- [ ] Perform a true fresh Git clone and Docker image build locally. This environment cannot resolve `github.com` and has no Docker executable. A GitHub Actions checkout was performed on an earlier revision; current source validation remains pending with run 8.
+- [x] Confirm successful GitHub Actions CI on source commit `fe46729e1a501b889800cf9436543f4de7862a23`: [CI run 8 — success](https://github.com/ATULPANDEYIITR/RIPE_Rural_Infrastructure_Planning_and_Evaluation_Network/actions/runs/51501887315).
+- [x] Validate a fresh GitHub Actions checkout, dependency-free Python checks, browser JavaScript syntax, C++ build, and CTest on the source-under-test commit.
+- [ ] Perform a full local fresh-clone README workflow. The local execution environment cannot resolve `github.com`; the clean GitHub Actions checkout and build passed, and the documented app startup/health endpoint passed in the reconstructed local worktree.
+- [ ] Build and run the Docker image. Docker is not installed in the execution environment; Compose configuration was parsed, but an image was not built.
 - [ ] Create backup and release tags when a tag-creation operation is available. The original commit is preserved on a backup branch; no tag is claimed.
+- [ ] Deploy to an authorised host after authentication, access control, and network safeguards are provided. No hosting target or credentials were available.
 
 ## Delivered milestones
 
 1. **Foundation and data model** — validated project schema, scoring, portfolio metrics, JSON persistence, environment settings, and HTTP API.
 2. **Product interface** — overview dashboard, project register, search/filter/export, methodology view, and budget simulator.
-3. **Quality and operations** — automated tests, matching C++17 scoring CLI, GitHub Actions workflow, Dockerfile, Compose configuration, and local-first security defaults.
+3. **Quality and operations** — automated tests, matching C++17 scoring CLI, passing GitHub Actions workflow, Dockerfile, Compose configuration, and local-first security defaults.
 4. **Documentation and release readiness** — setup instructions, API, architecture, deployment, security, changelog, plan, and progress records.
 
 ## Decisions and constraints
