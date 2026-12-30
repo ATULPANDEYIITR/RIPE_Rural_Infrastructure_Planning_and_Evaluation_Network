@@ -72,6 +72,37 @@
             <div class="panel-heading"><div><p class="eyebrow">DELIVERY PIPELINE</p><h2>Portfolio status</h2><p>A quick view of proposals from planning through completion.</p></div><button class="text-link" type="button" data-go="portfolio">Explore projects <span aria-hidden="true">→</span></button></div>
             <div id="status-strip" class="status-strip"><div class="empty-inline">No project status data yet.</div></div>
           </article>
+          <article class="panel regional-panel" aria-labelledby="regional-title">
+            <div class="panel-heading regional-heading">
+              <div><p class="eyebrow">GEOGRAPHIC DISTRIBUTION</p><h2 id="regional-title">Regional investment footprint</h2><p>Compare recorded investment across state and district groupings.</p></div>
+              <div class="regional-kpis" id="regional-kpis" aria-label="Regional coverage summary"><span class="regional-kpi"><strong>—</strong><small>States</small></span><span class="regional-kpi"><strong>—</strong><small>Districts</small></span><span class="regional-kpi"><strong>—</strong><small>Largest district share</small></span></div>
+            </div>
+            <div id="region-chart" class="regional-chart" aria-live="polite"><div class="empty-inline">Regional coverage will appear after projects are added.</div></div>
+            <p class="regional-note" id="regional-note">Grouped by the state and district labels entered in each record. This is not a geographic map or a verified service-area measure.</p>
+          </article>
+          <article class="panel lifecycle-panel" aria-labelledby="lifecycle-title">
+            <div class="panel-heading lifecycle-heading">
+              <div><p class="eyebrow">LONG-TERM AFFORDABILITY</p><h2 id="lifecycle-title">Lifecycle cost outlook</h2><p>Combine estimated capital and recurring operating costs over a planning horizon.</p></div>
+              <label class="lifecycle-horizon" for="lifecycle-years">Cost horizon
+                <select id="lifecycle-years" aria-label="Lifecycle cost horizon">
+                  <option value="3">3 years</option>
+                  <option value="5" selected>5 years</option>
+                  <option value="10">10 years</option>
+                  <option value="15">15 years</option>
+                  <option value="20">20 years</option>
+                  <option value="30">30 years</option>
+                </select>
+              </label>
+            </div>
+            <div class="lifecycle-summary" id="lifecycle-summary" aria-live="polite">
+              <div class="lifecycle-metric"><span>Capital cost</span><strong>—</strong></div>
+              <div class="lifecycle-metric"><span>Annual operating cost</span><strong>—</strong></div>
+              <div class="lifecycle-metric"><span>Operating cost over horizon</span><strong>—</strong></div>
+              <div class="lifecycle-metric lifecycle-metric-primary"><span>Total lifecycle estimate</span><strong>—</strong></div>
+            </div>
+            <div class="lifecycle-projects" id="lifecycle-projects"><div class="empty-inline">Project-level lifecycle estimates will appear here.</div></div>
+            <p class="lifecycle-note" id="lifecycle-note">Undiscounted estimate using constant annual operating costs. No inflation, escalation, financing, replacement cycles, or residual value is modelled.</p>
+          </article>
           <div class="disclaimer-line"><span class="info-mark">i</span><span>RIPE scores are decision-support indicators. Validate field conditions, engineering feasibility, community priorities, and statutory requirements before committing funds.</span></div>
         </section>
 

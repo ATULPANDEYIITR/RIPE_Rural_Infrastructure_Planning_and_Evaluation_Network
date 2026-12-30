@@ -11,9 +11,9 @@ Browser
 ripe.http: HTTP routes, request limits, response headers
   |                         |
   v                         v
-ripe.domain              ripe.store
-validation, scoring      JSON repository
-metrics, scenarios       process lock, atomic replace
+ripe.domain              ripe.analytics       ripe.lifecycle       ripe.store
+validation, scoring      regional coverage    lifecycle estimates  JSON repository
+metrics, scenarios       aggregation           no discounting        process lock, atomic replace
                             |
                             v
                       data/projects.json
@@ -38,3 +38,11 @@ The simulator considers proposed, planning, and approved records. It sorts eligi
 ## Deployment boundary
 
 The default server is loopback-only. The included container listens on its internal interface but Compose publishes it only on host loopback. The first release has no authentication, roles, audit log, or tenant model; public or shared deployment requires an authenticated access layer and an independent security review.
+
+## Regional analytics
+
+The read-only `/api/analytics/regions` route groups project records by the normalized, case-insensitive state/district label pair. It reports administrative coverage counts and investment share for the leading districts. This is not a spatial analysis: no coordinates or administrative boundary data are available in the current project schema, and the endpoint does not infer either. Beneficiary aggregates are sums of record inputs and may overlap between projects.
+
+## Lifecycle cost outlook
+
+The read-only `/api/analytics/lifecycle` route adds capital costs to recurring annual operating costs over a caller-selected 1–50 year horizon (default five years). The projection is intentionally undiscounted and assumes constant annual operating costs; it does not calculate net present value or model inflation, escalation, financing, replacements, or residual value. The browser lets the user change the horizon without modifying stored project records.

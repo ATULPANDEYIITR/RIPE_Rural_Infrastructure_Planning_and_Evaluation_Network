@@ -12,6 +12,8 @@ All endpoints are same-origin and return JSON unless they serve browser assets. 
 | PUT | /api/projects/{id} | Validate and update a project |
 | DELETE | /api/projects/{id} | Delete one project |
 | GET | /api/dashboard | Portfolio counts, investment, beneficiaries, and top projects |
+| GET | /api/analytics/regions | State/district coverage, investment distribution, and regional concentration |
+| GET | /api/analytics/lifecycle?years=5 | Undiscounted lifecycle cost projection over 1–50 years (default 5) |
 | POST | /api/scenarios | Build a budget scenario from a JSON body with a budget amount |
 
 ## Project fields
@@ -23,3 +25,15 @@ Money values are INR, must be finite and non-negative (capital cost must be grea
 ## Error format
 
 All API errors use a structured object with an error.code and error.message field. Validation failures return 422, malformed requests 400, oversized bodies 413, missing resources 404, and persistence failures 500. Clients should branch on the stable code field.
+
+## Regional coverage response
+
+GET /api/analytics/regions groups project records by the case-insensitive combination of their entered state and district labels. It returns state_count, district_count, project_count, total_investment, largest_district_share_percent, and up to eight investment-ranked region rows. Each row includes state, district, project_count, investment, investment_share_percent, and beneficiaries.
+
+The endpoint is an administrative aggregation only. RIPE does not infer geographic coordinates, district boundaries, or actual service areas. Beneficiary figures are sums of record-level inputs and may double-count people where project catchments overlap.
+
+## Lifecycle analytics response
+
+GET /api/analytics/lifecycle returns portfolio capital cost, annual operating cost, cumulative operating cost over the selected horizon, estimated undiscounted lifecycle cost, operating-cost share, and up to five projects ranked by their lifecycle cost. The optional `years` query parameter must be an integer from 1 to 50; it defaults to 5. Duplicate, non-integer, or out-of-range values return a structured 400 error.
+
+The estimate counts capital cost once and assumes each project's entered annual operating cost remains constant for every year in the horizon. It does not include inflation, escalation, discounting, financing, replacement cycles, or residual value, and must not be interpreted as net present value.

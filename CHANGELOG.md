@@ -2,6 +2,19 @@
 
 All notable changes to RIPE are documented here.
 
+## Unreleased
+
+### Added
+- Administrative regional coverage analytics grouped by case-insensitive state and district labels.
+- Regional dashboard visualization with state/district counts, investment-ranked districts, and largest-district investment share.
+- Read-only `GET /api/analytics/regions` endpoint and unit/HTTP integration coverage.
+- Undiscounted lifecycle-cost projections combining capital costs with annual operating costs over a selectable 1–50 year horizon.
+- Read-only `GET /api/analytics/lifecycle` endpoint with query validation, UI horizon control, and tests.
+
+### Notes
+- Regional groupings do not infer coordinates, boundaries, or verified service areas.
+- Beneficiary totals are project-record sums and may overlap across catchments.
+
 ## 1.0.0 — 2026-12-24
 
 ### Added
