@@ -101,6 +101,25 @@ class HttpIntegrationTests(unittest.TestCase):
         self.assertEqual(result["largest_district_share_percent"], 62.5)
         self.assertIn("not a geographic map", result["notice"])
 
+    def test_lifecycle_analytics_endpoint_and_horizon_validation(self) -> None:
+        self.request("/api/projects", "POST", PROJECT).read()
+
+        default_result = json.loads(self.request("/api/analytics/lifecycle").read())
+        extended_result = json.loads(self.request("/api/analytics/lifecycle?years=10").read())
+
+        self.assertEqual(default_result["horizon_years"], 5)
+        self.assertEqual(default_result["capital_cost_total"], 2_500_000)
+        self.assertEqual(default_result["annual_operating_cost_total"], 85_000)
+        self.assertEqual(default_result["operating_cost_over_horizon"], 425_000)
+        self.assertEqual(default_result["lifecycle_cost_total"], 2_925_000)
+        self.assertEqual(extended_result["horizon_years"], 10)
+        self.assertEqual(extended_result["lifecycle_cost_total"], 3_350_000)
+
+        with self.assertRaises(HTTPError) as invalid:
+            self.request("/api/analytics/lifecycle?years=51")
+        self.assertEqual(invalid.exception.code, 400)
+        self.assertEqual(json.loads(invalid.exception.read())["error"]["code"], "invalid_request")
+
     def test_rejects_oversized_request(self) -> None:
         with self.assertRaises(HTTPError) as caught:
             self.request("/api/projects", "POST", {**PROJECT, "description": "x" * 3000})
