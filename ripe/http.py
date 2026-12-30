@@ -7,10 +7,11 @@ import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from . import __version__
 from .analytics import regional_coverage
+from .lifecycle import lifecycle_cost_summary
 from .domain import (
     CATEGORIES, SCORE_LABELS, SCORE_WEIGHTS, STATUSES, ValidationError,
     build_budget_scenario, dashboard_metrics, enrich_project, validate_budget, validate_project,
@@ -122,6 +123,18 @@ def make_handler(store: DataStore, max_request_bytes: int = 1_048_576) -> type[B
                         self._json(200, dashboard_metrics(store.list_projects()))
                     elif path == "/api/analytics/regions":
                         self._json(200, regional_coverage(store.list_projects()))
+                    elif path == "/api/analytics/lifecycle":
+                        years_values = parse_qs(urlsplit(self.path).query, keep_blank_values=True).get("years", ["5"])
+                        if len(years_values) != 1:
+                            self._error(400, "invalid_request", "Specify the lifecycle horizon once.")
+                            return
+                        try:
+                            horizon_years = int(years_values[0])
+                            summary = lifecycle_cost_summary(store.list_projects(), horizon_years=horizon_years)
+                        except ValueError as exc:
+                            self._error(400, "invalid_request", str(exc))
+                        else:
+                            self._json(200, summary)
                     elif path.startswith("/api/projects/"):
                         project_id = path.removeprefix("/api/projects/")
                         if not project_id or "/" in project_id:
