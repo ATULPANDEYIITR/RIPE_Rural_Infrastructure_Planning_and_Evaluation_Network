@@ -10,6 +10,7 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 from . import __version__
+from .analytics import regional_coverage
 from .domain import (
     CATEGORIES, SCORE_LABELS, SCORE_WEIGHTS, STATUSES, ValidationError,
     build_budget_scenario, dashboard_metrics, enrich_project, validate_budget, validate_project,
@@ -119,6 +120,8 @@ def make_handler(store: DataStore, max_request_bytes: int = 1_048_576) -> type[B
                         self._json(200, {"projects": projects, "categories": CATEGORIES, "statuses": STATUSES})
                     elif path == "/api/dashboard":
                         self._json(200, dashboard_metrics(store.list_projects()))
+                    elif path == "/api/analytics/regions":
+                        self._json(200, regional_coverage(store.list_projects()))
                     elif path.startswith("/api/projects/"):
                         project_id = path.removeprefix("/api/projects/")
                         if not project_id or "/" in project_id:
