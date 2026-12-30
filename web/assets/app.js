@@ -1,6 +1,6 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
-const state = { projects: [], categories: {}, statuses: {}, criteria: [], dashboard: null, scenario: null };
+const state = { projects: [], categories: {}, statuses: {}, criteria: [], dashboard: null, regions: null, scenario: null };
 const fmt = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const inr = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(n || 0));
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,7 +39,25 @@ function fillOptions() {
   $('weight-list').innerHTML = state.criteria.map((c) => '<div class="weight-row"><div class="weight-row-title"><span>' + esc(c.label) + '</span><strong>' + c.weight_percent + '%</strong></div><div class="weight-track"><span style="width:' + c.weight_percent + '%"></span></div><small>Rate from 1 (low) to 5 (high)</small></div>').join('');
   $('score-fields').innerHTML = state.criteria.map((c) => '<label class="score-field"><span><strong>' + esc(c.label) + '</strong><small>' + c.weight_percent + '% weight</small></span><select name="factor-' + esc(c.key) + '" aria-label="' + esc(c.label) + ' rating">' + [1,2,3,4,5].map((v) => '<option value="' + v + '"' + (v === 3 ? ' selected' : '') + '>' + v + ' / 5</option>').join('') + '</select></label>').join('');
 }
+function drawRegional() {
+  const data = state.regions || {};
+  const regions = data.regions || [];
+  const kpis = [
+    [fmt.format(data.state_count || 0), 'States'],
+    [fmt.format(data.district_count || 0), 'Districts'],
+    [Number(data.largest_district_share_percent || 0).toFixed(1) + '%', 'Largest district share']
+  ];
+  $('regional-kpis').innerHTML = kpis.map(([value,label]) => '<span class="regional-kpi"><strong>' + esc(value) + '</strong><small>' + esc(label) + '</small></span>').join('');
+  const maxInvestment = Math.max(1, ...regions.map((region) => Number(region.investment || 0)));
+  $('region-chart').innerHTML = regions.length ? regions.map((region) => {
+    const share = Number(region.investment_share_percent || 0);
+    const width = Math.max(2, Number(region.investment || 0) / maxInvestment * 100);
+    return '<div class="region-row"><div class="region-row-head"><div class="region-name"><strong>' + esc(region.district) + '</strong><small>' + esc(region.state) + ' · ' + fmt.format(region.project_count) + (region.project_count === 1 ? ' project' : ' projects') + '</small></div><div class="region-investment"><strong>' + compact(region.investment) + '</strong><small>' + share.toFixed(1) + '% of portfolio</small></div></div><div class="region-track"><span style="width:' + width.toFixed(1) + '%"></span></div></div>';
+  }).join('') : '<div class="empty-inline">Add projects with state and district details to see regional investment distribution.</div>';
+  $('regional-note').textContent = data.notice || 'Regional groupings use the state and district labels entered in project records.';
+}
 function draw() {
+  drawRegional();
   const d = state.dashboard || {};
   $('metric-projects').textContent = fmt.format(d.project_count || 0);
   $('metric-active').textContent = fmt.format(d.active_count || 0) + ' active';
@@ -62,8 +80,8 @@ function draw() {
   $('project-table-body').innerHTML = filtered.length ? filtered.map((p) => '<tr><td><div class="project-cell"><strong>' + esc(p.name) + '</strong><span>' + esc(p.village) + ', ' + esc(p.block) + ', ' + esc(p.district) + '</span></div></td><td><span class="sector-pill">' + esc(state.categories[p.category] || p.category) + '</span></td><td class="numeric-cell">' + fmt.format(p.beneficiaries) + '</td><td class="numeric-cell">' + inr(p.estimated_cost) + '</td><td><span class="status-badge status-' + esc(p.status) + '">' + esc(state.statuses[p.status] || p.status) + '</span></td><td><span class="score-pill">' + Number(p.priority.score).toFixed(1) + '</span></td><td><div class="row-actions"><button type="button" class="row-action" data-edit="' + esc(p.id) + '" aria-label="Edit ' + esc(p.name) + '">Edit</button><button type="button" class="row-action row-action-danger" data-delete="' + esc(p.id) + '" aria-label="Delete ' + esc(p.name) + '">Delete</button></div></td></tr>').join('') : '<tr><td colspan="7" class="table-empty">' + (state.projects.length ? 'No projects match these filters.' : 'No project records yet.') + '</td></tr>';
 }
 async function refresh() {
-  const pair = await Promise.all([api('/api/projects'),api('/api/dashboard')]);
-  state.projects = pair[0].projects || []; state.categories = pair[0].categories || state.categories; state.statuses = pair[0].statuses || state.statuses; state.dashboard = pair[1]; draw();
+  const pair = await Promise.all([api('/api/projects'),api('/api/dashboard'),api('/api/analytics/regions')]);
+  state.projects = pair[0].projects || []; state.categories = pair[0].categories || state.categories; state.statuses = pair[0].statuses || state.statuses; state.dashboard = pair[1]; state.regions = pair[2]; draw();
 }
 function openProject(project) {
   const form = $('project-form'); form.reset();
@@ -116,8 +134,8 @@ function exportCsv() {
 }
 async function initialize() {
   try {
-    const results=await Promise.all([api('/api/projects'),api('/api/dashboard'),api('/api/methodology')]);
-    state.projects=results[0].projects||[]; state.categories=results[0].categories||{}; state.statuses=results[0].statuses||{}; state.dashboard=results[1]; state.criteria=results[2].criteria||[];
+    const results=await Promise.all([api('/api/projects'),api('/api/dashboard'),api('/api/methodology'),api('/api/analytics/regions')]);
+    state.projects=results[0].projects||[]; state.categories=results[0].categories||{}; state.statuses=results[0].statuses||{}; state.dashboard=results[1]; state.criteria=results[2].criteria||[]; state.regions=results[3];
     fillOptions(); draw();
   } catch(e) { notify('Could not load RIPE data: '+e.message,true); $('priority-list').textContent='The local API is unavailable. Restart the server and refresh this page.'; }
 }
