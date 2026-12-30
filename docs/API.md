@@ -11,7 +11,8 @@ All endpoints are same-origin and return JSON unless they serve browser assets. 
 | GET | /api/projects/{id} | Read one project |
 | PUT | /api/projects/{id} | Validate and update a project |
 | DELETE | /api/projects/{id} | Delete one project |
-| GET | /api/dashboard | Portfolio counts, investment, beneficiaries, and top projects |\n| GET | /api/analytics/regions | State/district coverage, investment distribution, and regional concentration |
+| GET | /api/dashboard | Portfolio counts, investment, beneficiaries, and top projects |
+| GET | /api/analytics/regions | State/district coverage, investment distribution, and regional concentration |
 | POST | /api/scenarios | Build a budget scenario from a JSON body with a budget amount |
 
 ## Project fields
