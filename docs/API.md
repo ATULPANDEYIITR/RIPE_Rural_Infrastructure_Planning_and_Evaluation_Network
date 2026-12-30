@@ -12,7 +12,8 @@ All endpoints are same-origin and return JSON unless they serve browser assets. 
 | PUT | /api/projects/{id} | Validate and update a project |
 | DELETE | /api/projects/{id} | Delete one project |
 | GET | /api/dashboard | Portfolio counts, investment, beneficiaries, and top projects |
-| GET | /api/analytics/regions | State/district coverage, investment distribution, and regional concentration |\n| GET | /api/analytics/lifecycle?years=5 | Undiscounted lifecycle cost projection over 1–50 years (default 5) |
+| GET | /api/analytics/regions | State/district coverage, investment distribution, and regional concentration |
+| GET | /api/analytics/lifecycle?years=5 | Undiscounted lifecycle cost projection over 1–50 years (default 5) |
 | POST | /api/scenarios | Build a budget scenario from a JSON body with a budget amount |
 
 ## Project fields
