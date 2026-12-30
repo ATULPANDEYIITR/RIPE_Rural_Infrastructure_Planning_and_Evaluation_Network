@@ -1,6 +1,6 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
-const state = { projects: [], categories: {}, statuses: {}, criteria: [], dashboard: null, regions: null, scenario: null };
+const state = { projects: [], categories: {}, statuses: {}, criteria: [], dashboard: null, regions: null, lifecycle: null, scenario: null };
 const fmt = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const inr = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(n || 0));
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -56,8 +56,37 @@ function drawRegional() {
   }).join('') : '<div class="empty-inline">Add projects with state and district details to see regional investment distribution.</div>';
   $('regional-note').textContent = data.notice || 'Regional groupings use the state and district labels entered in project records.';
 }
+function drawLifecycle() {
+  const data = state.lifecycle || {};
+  const horizon = Number(data.horizon_years || 5);
+  const metrics = [
+    ['Capital cost', compact(data.capital_cost_total)],
+    ['Annual operating cost', compact(data.annual_operating_cost_total)],
+    [horizon + '-year operating cost', compact(data.operating_cost_over_horizon)],
+    ['Lifecycle cost estimate', compact(data.lifecycle_cost_total)],
+    ['Operating-cost share', Number(data.operating_cost_share_percent || 0).toFixed(1) + '%']
+  ];
+  $('lifecycle-summary').innerHTML = metrics.map(([label,value],index) => '<div class="lifecycle-metric' + (index === 3 ? ' lifecycle-metric-primary' : '') + '"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>').join('');
+  const projects = data.top_projects || [];
+  const maxCost = Math.max(1, ...projects.map((project) => Number(project.lifecycle_cost || 0)));
+  $('lifecycle-projects').innerHTML = projects.length ? projects.map((project) => {
+    const width = Math.max(2, Number(project.lifecycle_cost || 0) / maxCost * 100);
+    return '<div class="lifecycle-project-row"><div class="lifecycle-project-meta"><div><strong>' + esc(project.name) + '</strong><small>' + esc(project.district) + ', ' + esc(project.state) + ' · ' + esc(state.categories[project.category] || project.category) + '</small></div><strong>' + compact(project.lifecycle_cost) + '</strong></div><div class="lifecycle-track"><span style="width:' + width.toFixed(1) + '%"></span></div></div>';
+  }).join('') : '<div class="empty-inline">Add project records to calculate lifecycle cost exposure.</div>';
+  $('lifecycle-note').textContent = data.notice || 'Undiscounted estimate using constant annual operating costs.';
+}
+async function loadLifecycle() {
+  const years = $('lifecycle-years').value || '5';
+  try {
+    state.lifecycle = await api('/api/analytics/lifecycle?years=' + encodeURIComponent(years));
+    drawLifecycle();
+  } catch (error) {
+    notify('Could not refresh lifecycle estimate: ' + error.message, true);
+  }
+}
 function draw() {
   drawRegional();
+  drawLifecycle();
   const d = state.dashboard || {};
   $('metric-projects').textContent = fmt.format(d.project_count || 0);
   $('metric-active').textContent = fmt.format(d.active_count || 0) + ' active';
@@ -80,8 +109,8 @@ function draw() {
   $('project-table-body').innerHTML = filtered.length ? filtered.map((p) => '<tr><td><div class="project-cell"><strong>' + esc(p.name) + '</strong><span>' + esc(p.village) + ', ' + esc(p.block) + ', ' + esc(p.district) + '</span></div></td><td><span class="sector-pill">' + esc(state.categories[p.category] || p.category) + '</span></td><td class="numeric-cell">' + fmt.format(p.beneficiaries) + '</td><td class="numeric-cell">' + inr(p.estimated_cost) + '</td><td><span class="status-badge status-' + esc(p.status) + '">' + esc(state.statuses[p.status] || p.status) + '</span></td><td><span class="score-pill">' + Number(p.priority.score).toFixed(1) + '</span></td><td><div class="row-actions"><button type="button" class="row-action" data-edit="' + esc(p.id) + '" aria-label="Edit ' + esc(p.name) + '">Edit</button><button type="button" class="row-action row-action-danger" data-delete="' + esc(p.id) + '" aria-label="Delete ' + esc(p.name) + '">Delete</button></div></td></tr>').join('') : '<tr><td colspan="7" class="table-empty">' + (state.projects.length ? 'No projects match these filters.' : 'No project records yet.') + '</td></tr>';
 }
 async function refresh() {
-  const pair = await Promise.all([api('/api/projects'),api('/api/dashboard'),api('/api/analytics/regions')]);
-  state.projects = pair[0].projects || []; state.categories = pair[0].categories || state.categories; state.statuses = pair[0].statuses || state.statuses; state.dashboard = pair[1]; state.regions = pair[2]; draw();
+  const pair = await Promise.all([api('/api/projects'),api('/api/dashboard'),api('/api/analytics/regions'),api('/api/analytics/lifecycle?years=' + encodeURIComponent($('lifecycle-years').value || '5'))]);
+  state.projects = pair[0].projects || []; state.categories = pair[0].categories || state.categories; state.statuses = pair[0].statuses || state.statuses; state.dashboard = pair[1]; state.regions = pair[2]; state.lifecycle = pair[3]; draw();
 }
 function openProject(project) {
   const form = $('project-form'); form.reset();
@@ -134,8 +163,8 @@ function exportCsv() {
 }
 async function initialize() {
   try {
-    const results=await Promise.all([api('/api/projects'),api('/api/dashboard'),api('/api/methodology'),api('/api/analytics/regions')]);
-    state.projects=results[0].projects||[]; state.categories=results[0].categories||{}; state.statuses=results[0].statuses||{}; state.dashboard=results[1]; state.criteria=results[2].criteria||[]; state.regions=results[3];
+    const results=await Promise.all([api('/api/projects'),api('/api/dashboard'),api('/api/methodology'),api('/api/analytics/regions'),api('/api/analytics/lifecycle?years=' + encodeURIComponent($('lifecycle-years').value || '5'))]);
+    state.projects=results[0].projects||[]; state.categories=results[0].categories||{}; state.statuses=results[0].statuses||{}; state.dashboard=results[1]; state.criteria=results[2].criteria||[]; state.regions=results[3]; state.lifecycle=results[4];
     fillOptions(); draw();
   } catch(e) { notify('Could not load RIPE data: '+e.message,true); $('priority-list').textContent='The local API is unavailable. Restart the server and refresh this page.'; }
 }
@@ -148,6 +177,7 @@ $('project-form').addEventListener('submit',saveProject);
 $('project-table-body').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'), del=e.target.closest('[data-delete]'); if(edit){const p=state.projects.find(x=>x.id===edit.dataset.edit);if(p)openProject(p);} if(del)removeProject(del.dataset.delete);});
 $('export-csv').addEventListener('click',exportCsv);
 $('budget-form').addEventListener('submit',runScenario);
+$('lifecycle-years').addEventListener('change',loadLifecycle);
 document.querySelectorAll('[data-budget]').forEach(el=>el.addEventListener('click',()=>{$('budget-amount').value=el.dataset.budget;}));
 $('project-dialog').addEventListener('click',e=>{if(e.target===$('project-dialog'))$('project-dialog').close();});
 initialize();
