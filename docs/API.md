@@ -11,7 +11,7 @@ All endpoints are same-origin and return JSON unless they serve browser assets. 
 | GET | /api/projects/{id} | Read one project |
 | PUT | /api/projects/{id} | Validate and update a project |
 | DELETE | /api/projects/{id} | Delete one project |
-| GET | /api/dashboard | Portfolio counts, investment, beneficiaries, and top projects |
+| GET | /api/dashboard | Portfolio counts, investment, beneficiaries, and top projects |\n| GET | /api/analytics/regions | State/district coverage, investment distribution, and regional concentration |
 | POST | /api/scenarios | Build a budget scenario from a JSON body with a budget amount |
 
 ## Project fields
@@ -23,3 +23,9 @@ Money values are INR, must be finite and non-negative (capital cost must be grea
 ## Error format
 
 All API errors use a structured object with an error.code and error.message field. Validation failures return 422, malformed requests 400, oversized bodies 413, missing resources 404, and persistence failures 500. Clients should branch on the stable code field.
+
+## Regional coverage response
+
+GET /api/analytics/regions groups project records by the case-insensitive combination of their entered state and district labels. It returns state_count, district_count, project_count, total_investment, largest_district_share_percent, and up to eight investment-ranked region rows. Each row includes state, district, project_count, investment, investment_share_percent, and beneficiaries.
+
+The endpoint is an administrative aggregation only. RIPE does not infer geographic coordinates, district boundaries, or actual service areas. Beneficiary figures are sums of record-level inputs and may double-count people where project catchments overlap.
