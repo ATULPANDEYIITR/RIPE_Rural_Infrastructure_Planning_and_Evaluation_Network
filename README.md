@@ -10,13 +10,14 @@ RIPE is a local-first workspace for structuring rural infrastructure proposals, 
 - **Transparent priority scoring:** calculate a consistent 0–100 score using seven published criteria, with weights shown in the application.
 - **Budget simulator:** test an investment envelope and review which eligible proposals fit, which are deferred, the unallocated balance, and the beneficiaries represented.
 - **Evaluation overview:** review portfolio cost, beneficiary totals, average priority, top proposals, sector distribution, and status pipeline.
+- **Regional coverage analytics:** compare project counts and investment distribution across the entered state/district groupings, including the largest district's share of portfolio investment.
 - **CSV export:** download the current project register for further analysis.
 - **Local data ownership:** persist records to a JSON file without an external database or third-party runtime service.
 - **Native scoring utility:** build a standalone C++17 command-line scorer using the same criteria and weights.
 
 ## Screens and workflow
 
-1. **Overview** summarises portfolio metrics, the priority watchlist, sector coverage, and delivery status.
+1. **Overview** summarises portfolio metrics, the priority watchlist, sector coverage, delivery status, and regional investment distribution.
 2. **Project portfolio** filters and searches records, opens the project form, and exports CSV.
 3. **Budget simulator** ranks eligible proposals by score per rupee and greedily fits them into the selected budget.
 4. **Methodology** explains the criteria, weights, formula, and appropriate safeguards.
@@ -128,7 +129,7 @@ Open http://127.0.0.1:8000. Compose publishes only to host loopback and retains 
 - PLAN.md — delivery plan
 - PROGRESS.md — work progress
 
-Core routes include GET /api/health, GET /api/dashboard, GET/POST /api/projects, GET/PUT/DELETE /api/projects/{id}, GET /api/methodology, and POST /api/scenarios. All write operations validate input and return structured errors.
+Core routes include GET /api/health, GET /api/dashboard, GET /api/analytics/regions, GET/POST /api/projects, GET/PUT/DELETE /api/projects/{id}, GET /api/methodology, and POST /api/scenarios. All write operations validate input and return structured errors.
 
 ## Data and limitations
 
