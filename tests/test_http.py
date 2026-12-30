@@ -83,6 +83,24 @@ class HttpIntegrationTests(unittest.TestCase):
         self.assertEqual(result["selected_count"], 1)
         self.assertLessEqual(result["committed"], result["budget"])
 
+    def test_regional_coverage_endpoint_aggregates_projects(self) -> None:
+        self.request("/api/projects", "POST", PROJECT).read()
+        self.request(
+            "/api/projects",
+            "POST",
+            {**PROJECT, "name": "Village road improvement", "district": "Another district", "estimated_cost": 1_500_000},
+        ).read()
+
+        response = self.request("/api/analytics/regions")
+        result = json.loads(response.read())
+
+        self.assertEqual(result["state_count"], 1)
+        self.assertEqual(result["district_count"], 2)
+        self.assertEqual(result["project_count"], 2)
+        self.assertEqual(result["total_investment"], 4_000_000)
+        self.assertEqual(result["largest_district_share_percent"], 62.5)
+        self.assertIn("not a geographic map", result["notice"])
+
     def test_rejects_oversized_request(self) -> None:
         with self.assertRaises(HTTPError) as caught:
             self.request("/api/projects", "POST", {**PROJECT, "description": "x" * 3000})
